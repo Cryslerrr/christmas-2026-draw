@@ -368,8 +368,8 @@
         for (let i = 1; i <= 3; i++) {
             const title = document.getElementById(`wishTitle${i}`).value.trim();
             let url = document.getElementById(`wishUrl${i}`).value.trim();
-            if (title && url) {
-                if (!url.startsWith("http://") && !url.startsWith("https://")) {
+            if (title) {
+                if (url && !url.startsWith("http://") && !url.startsWith("https://")) {
                     url = "https://" + url;
                 }
                 wishes.push({ title, url });
@@ -378,7 +378,7 @@
 
         if (!name) return alert("Please enter your name.");
         if (pin.length !== 4 || isNaN(pin)) return alert("Please enter a valid 4-digit numeric PIN.");
-        if (wishes.length === 0) return alert("Please add at least 1 wishlist item and link.");
+        if (wishes.length === 0) return alert("Please add at least 1 wishlist item.");
 
         const docId = name.toLowerCase().replace(/\s+/g, "_");
         const docRef = doc(db, "participants", docId);
