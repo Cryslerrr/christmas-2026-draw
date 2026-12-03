@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas 2026 Exchange Gift & Wishlist</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* Cozy Christmas Night Background Gradient */
+            background: linear-gradient(135deg, #050b18 0%, #0d2149 50%, #163266 100%);
+            color: #2c3e50;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            background-attachment: fixed;
+        }
+        .card {
+	    background: 
+                url('https://pixnio.com/free-images/2025/12/04/2025-12-04-22-01-06-1344x1344.jpg') center/cover no-repeat;
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            width: 75vw;
+            max-width: 1100px;
+	    min-height: 75vh;
+	    display: flex;
+	    flex-direction: column;
+	    justify-content: center;
+	    box-sizing: border-box;
+            border: 2px solid #f1c40f;
+        }
+        h1 {
+            color: #c0392b;
+            text-align: center;
+            margin-top: 0;
+            font-size: 24px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        p.subtitle {
+            text-align: center;
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            overflow: hidden;
+        }
+        .snowflake {
+            position: absolute;
+            top: -20px;
+            color: #ffffff;
+            user-select: none;
+            animation: snowfall linear infinite;
+        }
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-20px) translateX(0);
+            }
+            50% {
+                transform: translateY(50vh) translateX(15px);
+            }
+            100% {
+                transform: translateY(105vh) translateX(-10px);
+            }
+        }
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid rgba(243, 210, 102, 0.5);
+            background: rgba(252, 243, 207, 0.25); /* Soft translucent champagne */
+            color: #ffffff;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+	    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #f9e79f 0%, #f1c40f 100%); /* Light metallic gold */
+            color: #1b2631; /* Deep midnight navy text for high contrast */
+	    border-color: #f9e79f;
+            box-shadow: 0 2px 8px rgba(39, 174, 96, 0.4);
+	    text-shadow: none;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 5px;
+            margin-top: 12px;
+            color: #2c3e50;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #dcdde1;
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+            background: #fff;
+        }
+        .wish-group {
+            background: #fdfefe;
+            border: 1px solid #e1e8e8;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        .wish-group input:first-child {
+            margin-bottom: 6px;
+        }
+        .primary-btn {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #f9e79f 0%, #f4d03f 100%); /* Warm light gold */
+            color: #1b2631; /* Deep midnight navy text */
+            border: 1px solid #fcf3cf;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 18px;
+            box-shadow: 0 4px 12px rgba(241, 196, 15, 0.4);
+            transition: all 0.2s;
+        }
+        .primary-btn:hover {
+            background-color: #a93226;
+        }
+        .primary-btn:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        .secondary-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #34495e;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .secondary-btn:hover {
+            background-color: #2c3e50;
+        }
+        .result-box {
+            background: #fef9e7;
+            border: 2px dashed #f1c40f;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 15px;
+        }
+        .edit-box {
+            background: #f4f6f7;
+            border: 1px solid #d5dbdb;
+            border-radius: 10px;
+            padding: 16px;
+            margin-top: 15px;
+        }
+        .recipient-name {
+            font-size: 26px;
+            font-weight: bold;
+            color: #c0392b;
+            margin: 8px 0 16px 0;
+        }
+        .wish-link-btn {
+            display: block;
+            background-color: #27ae60; /* Christmas Green Button */
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            box-shadow: 0 3px 8px rgba(39, 174, 96, 0.3);
+            transition: background 0.2s, transform 0.1s;
+        }
+        .wish-link-btn:hover {
+            background-color: #219150;
+            transform: translateY(-1px);
+        }
+        .status-list {
+            margin-top: 18px;
+            font-size: 13px;
+            color: #555;
+            border-top: 1px solid #eee;
+            padding-top: 12px;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="snow-container" id="snowContainer"></div>
+    <div class="card">
+    <h1>🎄 Christmas 2026 Draw 🎁</h1>
+    <p class="subtitle">Join the pool, add your wishlist links, and draw your person!</p>
+
+    <div class="tabs">
+        <button class="tab-btn active" id="tabJoin" onclick="switchTab('join')">1. Join & Wishlist</button>
+        <button class="tab-btn" id="tabDraw" onclick="switchTab('draw')">2. Draw / My Match</button>
+    </div>
+
+    <!-- SCREEN 1: JOIN & ADD WISHLIST -->
+    <div id="joinSection">
+        <label>Your Name (Unique)</label>
+        <input type="text" id="regName" placeholder="e.g., Crysler">
+
+        <label>Create a 4-Digit PIN (To view or edit later)</label>
+        <input type="password" id="regPin" maxlength="4" placeholder="e.g., 1234">
+
+        <div class="wish-group">
+            <label style="margin-top:0;">Wishlist Item 1 (Required)</label>
+            <input type="text" id="wishTitle1" placeholder="Item Name (e.g., Mechanical Keyboard Wrist Rest)">
+            <input type="url" id="wishUrl1" placeholder="Link (https://shopee.ph/...)">
+        </div>
+
+        <div class="wish-group">
+            <label style="margin-top:0;">Wishlist Item 2 (Optional)</label>
+            <input type="text" id="wishTitle2" placeholder="Item Name">
+            <input type="url" id="wishUrl2" placeholder="Link (https://...)">
+        </div>
+
+        <div class="wish-group">
+            <label style="margin-top:0;">Wishlist Item 3 (Optional)</label>
+            <input type="text" id="wishTitle3" placeholder="Item Name">
+            <input type="url" id="wishUrl3" placeholder="Link (https://...)">
+        </div>
+
+        <button class="primary-btn" id="joinBtn" onclick="registerParticipant()">Save Wishlist & Join Pool</button>
+    </div>
+
+    <!-- SCREEN 2: DRAW, VIEW MATCH, OR EDIT WISHLIST -->
+    <div id="drawSection" class="hidden">
+        <label>Select Your Name</label>
+        <select id="userSelect">
+            <option value="">-- Loading participants... --</option>
+        </select>
+
+        <label>Enter Your 4-Digit PIN</label>
+        <input type="password" id="loginPin" maxlength="4" placeholder="Enter your PIN">
+
+        <button class="primary-btn" id="drawBtn" onclick="handleDrawOrView()">Draw Name / View My Match</button>
+        <button class="secondary-btn" onclick="openEditWishlist()">Edit My Wishlist Links</button>
+
+        <!-- REVEAL AREA -->
+        <div id="revealArea" class="result-box hidden">
+            <div>You are buying a gift for:</div>
+            <div class="recipient-name" id="drawnNameDisplay"></div>
+            <div id="wishlistButtonsContainer"></div>
+        </div>
+
+        <!-- EDIT WISHLIST AREA -->
+        <div id="editArea" class="edit-box hidden">
+            <h3 style="margin-top:0; font-size:16px; color:#2c3e50;">Update Your Wishlist</h3>
+            <div class="wish-group">
+                <label style="margin-top:0;">Item 1 (Required)</label>
+                <input type="text" id="editTitle1">
+                <input type="url" id="editUrl1">
+            </div>
+            <div class="wish-group">
+                <label style="margin-top:0;">Item 2 (Optional)</label>
+                <input type="text" id="editTitle2">
+                <input type="url" id="editUrl2">
+            </div>
+            <div class="wish-group">
+                <label style="margin-top:0;">Item 3 (Optional)</label>
+                <input type="text" id="editTitle3">
+                <input type="url" id="editUrl3">
+            </div>
+            <button class="primary-btn" id="saveEditBtn" onclick="saveUpdatedWishlist()" style="background-color:#27ae60;">Save Changes</button>
+        </div>
+
+        <div class="status-list" id="poolStatus"></div>
+    </div>
+</div>
+
+<!-- Firebase Modular SDK -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { 
+        getFirestore, collection, doc, getDoc, setDoc, updateDoc, onSnapshot, runTransaction 
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    // =========================================================
+    // PASTE YOUR FIREBASE CONFIG KEYS BELOW:
+    // =========================================================
+    const firebaseConfig = {
+        apiKey: "AIzaSyDoFJUkhwq3qSI4Kp59MuxOWZO1ekCN9f4",
+        authDomain: "christmas-2026-78486.firebaseapp.com",
+        projectId: "christmas-2026-78486",
+        storageBucket: "christmas-2026-78486.firebasestorage.app",
+        messagingSenderId: "743177949475",
+        appId: "1:743177949475:web:f3c3ff98235e08fd8d7c96",
+	measurementId: "G-ZR1Q5EYLG2"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const participantsRef = collection(db, "participants");
+
+    let allParticipants = [];
+
+    onSnapshot(participantsRef, (snapshot) => {
+        allParticipants = [];
+        snapshot.forEach((docSnap) => {
+            allParticipants.push({ id: docSnap.id, ...docSnap.data() });
+        });
+        updateDropdownAndStatus();
+    });
+
+    function updateDropdownAndStatus() {
+        const select = document.getElementById("userSelect");
+        const currentVal = select.value;
+        select.innerHTML = '<option value="">-- Choose your name --</option>';
+
+        allParticipants.sort((a, b) => a.name.localeCompare(b.name)).forEach(p => {
+            const opt = document.createElement("option");
+            opt.value = p.id;
+            opt.textContent = p.name + (p.hasDrawn ? " (Already Drawn)" : "");
+            select.appendChild(opt);
+        });
+
+        if (currentVal) select.value = currentVal;
+
+        const total = allParticipants.length;
+        const drawnCount = allParticipants.filter(p => p.hasDrawn).length;
+        document.getElementById("poolStatus").innerHTML = 
+            `<strong>Pool Status:</strong> ${total} joined | ${drawnCount} have drawn their match.`;
+    }
+
+    window.switchTab = function(tab) {
+        document.getElementById("tabJoin").classList.toggle("active", tab === "join");
+        document.getElementById("tabDraw").classList.toggle("active", tab === "draw");
+        document.getElementById("joinSection").classList.toggle("hidden", tab !== "join");
+        document.getElementById("drawSection").classList.toggle("hidden", tab !== "draw");
+        document.getElementById("revealArea").classList.add("hidden");
+        document.getElementById("editArea").classList.add("hidden");
+    };
+
+    window.registerParticipant = async function() {
+        const name = document.getElementById("regName").value.trim();
+        const pin = document.getElementById("regPin").value.trim();
+
+        const wishes = [];
+        for (let i = 1; i <= 3; i++) {
+            const title = document.getElementById(`wishTitle${i}`).value.trim();
+            let url = document.getElementById(`wishUrl${i}`).value.trim();
+            if (title && url) {
+                if (!url.startsWith("http://") && !url.startsWith("https://")) {
+                    url = "https://" + url;
+                }
+                wishes.push({ title, url });
+            }
+        }
+
+        if (!name) return alert("Please enter your name.");
+        if (pin.length !== 4 || isNaN(pin)) return alert("Please enter a valid 4-digit numeric PIN.");
+        if (wishes.length === 0) return alert("Please add at least 1 wishlist item and link.");
+
+        const docId = name.toLowerCase().replace(/\s+/g, "_");
+        const docRef = doc(db, "participants", docId);
+
+        const btn = document.getElementById("joinBtn");
+        btn.disabled = true;
+        btn.innerText = "Saving...";
+
+        try {
+            const existing = await getDoc(docRef);
+            if (existing.exists()) {
+                alert("That name is already registered! Switch to Tab 2 to draw or edit your wishlist.");
+                btn.disabled = false;
+                btn.innerText = "Save Wishlist & Join Pool";
+                return;
+            }
+
+            await setDoc(docRef, {
+                name: name,
+                pin: pin,
+                wishes: wishes,
+                hasDrawn: false,
+                isPicked: false,
+                assignedToId: null
+            });
+
+            alert("Wishlist saved! Go to Tab 2 to draw your match or edit your items anytime.");
+            switchTab("draw");
+            document.getElementById("userSelect").value = docId;
+        } catch (err) {
+            console.error(err);
+            alert("Error saving to Firebase. Check your firebaseConfig keys and Firestore Test Mode rules.");
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "Save Wishlist & Join Pool";
+        }
+    };
+
+    window.openEditWishlist = async function() {
+        const userId = document.getElementById("userSelect").value;
+        const enteredPin = document.getElementById("loginPin").value.trim();
+
+        if (!userId) return alert("Please select your name first.");
+        if (!enteredPin) return alert("Please enter your 4-digit PIN.");
+
+        try {
+            const userSnap = await getDoc(doc(db, "participants", userId));
+            if (!userSnap.exists()) return alert("Participant not found.");
+
+            const userData = userSnap.data();
+            if (userData.pin !== enteredPin) return alert("Incorrect PIN!");
+
+            for (let i = 1; i <= 3; i++) {
+                const item = userData.wishes[i - 1];
+                document.getElementById(`editTitle${i}`).value = item ? item.title : "";
+                document.getElementById(`editUrl${i}`).value = item ? item.url : "";
+            }
+
+            document.getElementById("revealArea").classList.add("hidden");
+            document.getElementById("editArea").classList.remove("hidden");
+        } catch (err) {
+            console.error(err);
+            alert("Could not load your wishlist.");
+        }
+    };
+
+    window.saveUpdatedWishlist = async function() {
+        const userId = document.getElementById("userSelect").value;
+        const updatedWishes = [];
+
+        for (let i = 1; i <= 3; i++) {
+            const title = document.getElementById(`editTitle${i}`).value.trim();
+            let url = document.getElementById(`editUrl${i}`).value.trim();
+            if (title && url) {
+                if (!url.startsWith("http://") && !url.startsWith("https://")) {
+                    url = "https://" + url;
+                }
+                updatedWishes.push({ title, url });
+            }
+        }
+
+        if (updatedWishes.length === 0) return alert("Please keep at least 1 wishlist item and link.");
+
+        const btn = document.getElementById("saveEditBtn");
+        btn.disabled = true;
+        btn.innerText = "Updating...";
+
+        try {
+            await updateDoc(doc(db, "participants", userId), {
+                wishes: updatedWishes
+            });
+            alert("Your wishlist has been updated!");
+            document.getElementById("editArea").classList.add("hidden");
+        } catch (err) {
+            console.error(err);
+            alert("Failed to update wishlist.");
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "Save Changes";
+        }
+    };
+
+    window.handleDrawOrView = async function() {
+        const userId = document.getElementById("userSelect").value;
+        const enteredPin = document.getElementById("loginPin").value.trim();
+
+        if (!userId) return alert("Please select your name.");
+        if (!enteredPin) return alert("Please enter your 4-digit PIN.");
+
+        document.getElementById("editArea").classList.add("hidden");
+
+        const btn = document.getElementById("drawBtn");
+        btn.disabled = true;
+        btn.innerText = "Checking...";
+
+        try {
+            const userDocRef = doc(db, "participants", userId);
+            const userSnap = await getDoc(userDocRef);
+
+            if (!userSnap.exists()) {
+                alert("Participant not found.");
+                return;
+            }
+
+            const userData = userSnap.data();
+            if (userData.pin !== enteredPin) {
+                alert("Incorrect PIN! Please try again.");
+                return;
+            }
+
+            if (userData.hasDrawn && userData.assignedToId) {
+                const targetSnap = await getDoc(doc(db, "participants", userData.assignedToId));
+                displayMatch(targetSnap.data());
+                return;
+            }
+
+            if (allParticipants.length < 2) {
+                alert("Wait for at least 2 participants to join before drawing!");
+                return;
+            }
+
+            const chosenRecipientData = await runTransaction(db, async (transaction) => {
+                const freshDocs = [];
+                for (const p of allParticipants) {
+                    const pSnap = await transaction.get(doc(db, "participants", p.id));
+                    if (pSnap.exists()) {
+                        freshDocs.push({ id: pSnap.id, ...pSnap.data() });
+                    }
+                }
+
+                const me = freshDocs.find(p => p.id === userId);
+                if (me.hasDrawn) {
+                    return freshDocs.find(p => p.id === me.assignedToId);
+                }
+
+                let availableTargets = freshDocs.filter(p => !p.isPicked && p.id !== userId);
+
+                const unpickedAll = freshDocs.filter(p => !p.isPicked);
+                const undrawnAll = freshDocs.filter(p => !p.hasDrawn);
+                if (unpickedAll.length === 2 && undrawnAll.length === 2) {
+                    const otherDrawer = undrawnAll.find(p => p.id !== userId);
+                    if (otherDrawer && availableTargets.some(t => t.id === otherDrawer.id)) {
+                        availableTargets = availableTargets.filter(t => t.id === otherDrawer.id);
+                    }
+                }
+
+                if (availableTargets.length === 0) {
+                    throw new Error("No valid recipients left in the pool!");
+                }
+
+                const randomIndex = Math.floor(Math.random() * availableTargets.length);
+                const chosen = availableTargets[randomIndex];
+
+                transaction.update(doc(db, "participants", userId), {
+                    hasDrawn: true,
+                    assignedToId: chosen.id
+                });
+
+                transaction.update(doc(db, "participants", chosen.id), {
+                    isPicked: true
+                });
+
+                return chosen;
+            });
+
+            displayMatch(chosenRecipientData);
+
+        } catch (err) {
+            console.error(err);
+            alert(err.message || "Something went wrong during the draw.");
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "Draw Name / View My Match";
+        }
+    };
+
+    function displayMatch(recipient) {
+        document.getElementById("drawnNameDisplay").innerText = "🎁 " + recipient.name;
+        const container = document.getElementById("wishlistButtonsContainer");
+        container.innerHTML = "";
+
+        recipient.wishes.forEach((wish, index) => {
+            const linkBtn = document.createElement("a");
+            linkBtn.href = wish.url;
+            linkBtn.target = "_blank";
+            linkBtn.rel = "noopener noreferrer";
+            linkBtn.className = "wish-link-btn";
+            linkBtn.innerText = `Option ${index + 1}: ${wish.title} ↗`;
+            container.appendChild(linkBtn);
+        });
+
+        document.getElementById("revealArea").classList.remove("hidden");
+    }
+	// Falling Snow Generator
+        const snowContainer = document.getElementById('snowContainer');
+        if (snowContainer) {
+            const flakes = ['❄', '❅', '❆', '•'];
+            for (let i = 0; i < 45; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.fontSize = (Math.random() * 12 + 8) + 'px';
+                flake.style.opacity = Math.random() * 0.6 + 0.3;
+                flake.style.animationDuration = (Math.random() * 6 + 6) + 's';
+                flake.style.animationDelay = (Math.random() * 5) + 's';
+                snowContainer.appendChild(flake);
+            }
+        }
+</script>
+
+</body>
+</html>
